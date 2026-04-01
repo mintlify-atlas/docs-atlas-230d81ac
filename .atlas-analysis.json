@@ -1,0 +1,115 @@
+{
+  "projectType": "cli-tool",
+  "projectName": "Claurst",
+  "projectDescription": "A clean-room Rust reimplementation of Claude Code — a terminal AI coding agent with 33+ tools, multi-agent orchestration, MCP integration, and a ratatui-based TUI.",
+  "theme": "aspen",
+  "primaryColor": "#848c8c",
+  "lightColor": "#121212",
+  "darkColor": "#e0dfd9",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "installation"
+            ]
+          },
+          {
+            "group": "Core Concepts",
+            "pages": [
+              "concepts/architecture",
+              "concepts/tool-system",
+              "concepts/permissions",
+              "concepts/memory"
+            ]
+          },
+          {
+            "group": "Configuration",
+            "pages": [
+              "configuration/settings",
+              "configuration/claude-md",
+              "configuration/feature-flags"
+            ]
+          },
+          {
+            "group": "Advanced Features",
+            "pages": [
+              "advanced/multi-agent",
+              "advanced/mcp-integration",
+              "advanced/dream-system",
+              "advanced/bridge-mode"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Reference",
+        "groups": [
+          {
+            "group": "Commands",
+            "pages": [
+              "reference/commands/overview",
+              "reference/commands/session",
+              "reference/commands/tools-and-mcp",
+              "reference/commands/git-and-pr"
+            ]
+          },
+          {
+            "group": "Tools",
+            "pages": [
+              "reference/tools/overview",
+              "reference/tools/file-tools",
+              "reference/tools/shell-and-web",
+              "reference/tools/agent-tools"
+            ]
+          },
+          {
+            "group": "Architecture",
+            "pages": [
+              "reference/crates",
+              "reference/special-systems"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Clean-room Rust reimplementation of Claude Code terminal agent",
+    "33+ tool implementations: file I/O, bash, web search, agents, MCP",
+    "Multi-agent orchestration with coordinator and swarm modes",
+    "Model Context Protocol (MCP) client integration",
+    "ratatui-based terminal UI with rich ANSI rendering",
+    "AutoDream memory consolidation system",
+    "100+ slash commands for session management and workflow control",
+    "Bridge protocol for remote/IDE integration",
+    "Permission system with layered settings (global, project, local)",
+    "KAIROS proactive assistant mode and ULTRAPLAN remote planning"
+  ],
+  "publicApiSurface": [
+    "claude (binary entry point — cc-cli crate)",
+    "BashTool — shell command execution with sandboxing",
+    "FileReadTool / FileWriteTool / FileEditTool — file operations",
+    "GlobTool / GrepTool — file search",
+    "AgentTool — spawn sub-agents",
+    "WebFetchTool / WebSearchTool — web access",
+    "MCPTool / McpAuthTool / ListMcpResourcesTool / ReadMcpResourceTool — MCP integration",
+    "TaskCreateTool / TaskGetTool / TaskUpdateTool / TaskListTool — background task management",
+    "CronCreateTool / CronDeleteTool / CronListTool — scheduling",
+    "EnterPlanModeTool / ExitPlanModeV2Tool — plan mode control",
+    "EnterWorktreeTool / ExitWorktreeTool — git worktree management",
+    "SyntheticOutputTool — structured output via dynamic JSON schemas",
+    "SkillTool — invoke user-defined skills",
+    "/compact — context compaction command",
+    "/mcp — MCP server management command",
+    "/plan — plan mode command",
+    "/model — model selection command",
+    "/memory — memory management command",
+    "/hooks — hooks configuration command"
+  ]
+}

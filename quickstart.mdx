@@ -1,80 +1,145 @@
 ---
 title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+description: "Build Claurst from source and run your first AI coding session in under five minutes."
 ---
 
-## Get started in three steps
+<Note>
+  You can configure Claude's behavior for a specific project by adding a `CLAUDE.md` file to your project root or to `~/.claude/CLAUDE.md` for global settings. Claurst automatically discovers and injects these files into the system prompt at startup. See [CLAUDE.md configuration](/configuration/claude-md) for details.
+</Note>
 
-Get your documentation site running locally and make your first customization.
+<Steps>
 
-### Step 1: Set up your local environment
+<Step title="Build from source">
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
-    
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
+Clone the repository and build the release binary with Cargo.
 
-### Step 2: Deploy your changes
+```bash
+git clone https://github.com/yocxy2/claurst
+cd claurst/src-rust
+cargo build --release
+```
 
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+This produces a single binary at `target/release/claude`. Building in release mode is recommended — it enables full optimizations and produces a significantly faster binary.
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+For full installation options including PATH setup and pre-built binaries, see the [Installation guide](/installation).
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+</Step>
 
-### Step 3: Go live
+<Step title="Set your API key">
 
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
+Claurst connects to the Anthropic API. Export your API key before running the binary.
+
+<CodeGroup>
+
+```bash bash / zsh
+export ANTHROPIC_API_KEY="sk-ant-..."
+```
+
+```bash fish
+set -x ANTHROPIC_API_KEY "sk-ant-..."
+```
+
+```powershell PowerShell
+$env:ANTHROPIC_API_KEY = "sk-ant-..."
+```
+
+</CodeGroup>
+
+To make this permanent, add the export line to your `~/.bashrc`, `~/.zshrc`, or equivalent shell profile. You can also pass the key inline at runtime with `--api-key`.
+
+Get an API key from the [Anthropic console](https://console.anthropic.com).
+
+</Step>
+
+<Step title="Open the interactive terminal">
+
+Run `claude` from any project directory to open the interactive TUI.
+
+```bash
+./target/release/claude
+```
+
+Or, if you have added the binary to your `PATH`:
+
+```bash
+claude
+```
+
+Claurst opens a full terminal UI powered by **ratatui**. You will see a message history area, an input box at the bottom, and a status bar showing the current model and session cost. Streaming responses appear in real time as Claude types.
+
+**Keyboard shortcuts in the TUI:**
+
+| Key | Action |
+|-----|--------|
+| `Enter` | Submit prompt |
+| `Ctrl+C` | Cancel streaming / clear input / quit |
+| `Ctrl+D` | Quit (when input is empty) |
+| `Up` / `Down` | Navigate input history |
+| `Page Up` / `Page Down` | Scroll message history |
+| `F1` or `?` | Toggle help overlay |
+
+</Step>
+
+<Step title="Try your first prompt">
+
+Type a prompt and press `Enter`. Claude will respond in the message area, and you will see tool calls appear as status messages while they run.
+
+```
+> Explain what this project does based on the README
+```
+
+Claude reads your project files, runs tools as needed, and streams its response directly in the terminal. Tool executions show a status message like `Running Read...` while in progress.
+
+For a non-interactive one-shot command (useful for scripts), pass the prompt directly:
+
+```bash
+claude "List all TODO comments in the codebase"
+```
+
+</Step>
+
+<Step title="Use a slash command">
+
+Slash commands give you direct control over the session. Type `/` to start a command.
+
+```
+> /help
+```
+
+<Tip>
+  `/help` lists every available slash command with a short description. Use it any time you want to discover what's available — there are 34 built-in commands covering session management, model switching, MCP server control, git workflows, and more.
+</Tip>
+
+A few commands worth trying right away:
+
+| Command | What it does |
+|---------|-------------|
+| `/model` | Show or change the active Claude model |
+| `/cost` | Display cumulative token cost for the session |
+| `/compact` | Manually compact the conversation to save context |
+| `/plan` | Enter plan mode (read-only — Claude proposes, you approve) |
+| `/status` | Show session metadata and current configuration |
+| `/clear` | Clear conversation history and start fresh |
+
+See the [Commands reference](/reference/commands/overview) for the complete list.
+
+</Step>
+
+</Steps>
 
 ## Next steps
 
-Now that you have your docs running, explore these key features:
-
 <CardGroup cols={2}>
-
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
-
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
-
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
-
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
-
+  <Card title="Installation" icon="download" href="/installation">
+    PATH setup, environment variables, feature flags, and system requirements.
+  </Card>
+  <Card title="CLAUDE.md configuration" icon="file-text" href="/configuration/claude-md">
+    Teach Claude about your project with a persistent project-level instruction file.
+  </Card>
+  <Card title="Tools reference" icon="wrench" href="/reference/tools/overview">
+    Every tool Claude can invoke: file ops, shell, web, agents, cron, and more.
+  </Card>
+  <Card title="MCP integration" icon="plug" href="/advanced/mcp-integration">
+    Extend Claurst with external Model Context Protocol servers.
+  </Card>
 </CardGroup>
-
-<Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
-</Note>
